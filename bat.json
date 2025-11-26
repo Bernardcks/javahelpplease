@@ -1,0 +1,52 @@
+{
+  "bat-jc": {
+    "prefix": "bat-jc",
+    "body": [
+      "@echo off",
+      "javac ${1:Main}.java",
+      "if errorlevel 1 pause",
+      "$0"
+    ],
+    "description": "Compile a single Java file"
+  },
+  "bat-jc-all": {
+    "prefix": "bat-jc-all",
+    "body": [
+      "@echo off",
+      "javac *.java",
+      "if errorlevel 1 pause",
+      "$0"
+    ],
+    "description": "Compile all Java files in current dir"
+  },
+  "bat-jr": {
+    "prefix": "bat-jr",
+    "body": [
+      "@echo off",
+      "java ${1:Main}",
+      "$0"
+    ],
+    "description": "Run a Java class with main"
+  },
+  "bat-jcr": {
+    "prefix": "bat-jcr",
+    "body": [
+      "@echo off",
+      "javac ${1:Main}.java",
+      "if errorlevel 1 goto :end",
+      "java ${1:Main}",
+      ":end",
+      "$0"
+    ],
+    "description": "Compile then run a Java class"
+  },
+  "bat-jclean": {
+    "prefix": "bat-jclean",
+    "body": [
+      "@echo off",
+      "del /q *.class",
+      "$0"
+    ],
+    "description": "Remove compiled .class files"
+  }
+}
